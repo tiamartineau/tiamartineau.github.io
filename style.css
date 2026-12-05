@@ -174,7 +174,7 @@ h1 {
 
   margin: 0;
 
-  font-size: clamp(2.5rem, 3.5vw, 3.25rem);
+  font-size: clamp(3.3rem, 7.8vw, 7.9rem);
 
   line-height: 0.91;
 
@@ -920,7 +920,7 @@ body > footer {
 
   margin: 0;
 
-  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-size: clamp(6rem, 22vw, 18rem);
 
   line-height: 0.72;
 
@@ -1243,7 +1243,7 @@ body > footer {
 
   margin: 0;
 
-  font-size: clamp(2.75rem, 4vw, 3.75rem);
+  font-size: clamp(4rem, 8vw, 8rem);
 
   line-height: 0.92;
 
@@ -1337,7 +1337,7 @@ body > footer {
 
   margin: 0 0 1.5rem;
 
-  font-size: clamp(2rem, 3vw, 3rem);
+  font-size: clamp(2.5rem, 4.8vw, 5rem);
 
   line-height: 0.96;
 
@@ -1455,7 +1455,7 @@ body > footer {
 
   margin: 0;
 
-  font-size: clamp(2rem, 3vw, 3rem);
+  font-size: clamp(2.5rem, 4.8vw, 5rem);
 
   line-height: 0.96;
 
@@ -2051,7 +2051,7 @@ body > footer {
 
   margin: 0 0 1.5rem;
 
-  font-size: clamp(2rem, 3vw, 3rem);
+  font-size: clamp(2.8rem, 5vw, 5rem);
 
   line-height: 0.95;
 
@@ -2537,7 +2537,7 @@ body > footer {
 
   margin: 0;
 
-  font-size: clamp(2.75rem, 4vw, 3.75rem);
+  font-size: clamp(4rem, 8vw, 8rem);
 
   line-height: 0.92;
 
@@ -2575,7 +2575,7 @@ body > footer {
 
   margin: 0;
 
-  font-size: clamp(2rem, 3vw, 3rem);
+  font-size: clamp(2.7rem, 5vw, 5.2rem);
 
   line-height: 0.95;
 
