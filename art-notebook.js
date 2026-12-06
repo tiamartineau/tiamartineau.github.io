@@ -7,6 +7,7 @@
    ================================================================= */
 const artworks = [
   { file: 'self.JPG', title: 'Self', alt: 'Self-portrait with colorful glitch-like overlays.' },
+  { file: 'apple.JPG', title: 'Apple', alt: 'Drawing of an apple.' },
   { file: 'rue.JPG', title: 'Zendaya / Rue', alt: 'Blue-toned portrait painting of Zendaya as Rue.' },
   { file: 'billie.JPG', title: 'Billie', alt: 'Blue and orange portrait painting.' },
   { file: 'catskull.JPG', title: 'Cat Skull', alt: 'Monochrome painting of a skull against black.' },
