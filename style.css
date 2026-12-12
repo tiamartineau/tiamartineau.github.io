@@ -3040,3 +3040,14 @@ body > footer {
     margin: .65rem 0 0 auto;
   }
 }
+
+/* Restore the approved homepage headline size from the earlier layout.
+   Keep the V4 binary animation and small off-center placement unchanged. */
+.hero-copy h1 {
+  font-size: clamp(3.3rem, 6.1vw, 6.7rem);
+}
+@media (max-width: 620px) {
+  .hero-copy h1 {
+    font-size: clamp(2.65rem, 11.5vw, 3.6rem);
+  }
+}
