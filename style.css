@@ -3005,90 +3005,38 @@ body > footer {
 
 }
 
-
-/* ==============================
-   Homepage: v5 animated artwork
-   The drawing and canvas share the same 470:280 pixel coordinate frame.
-   ============================== */
-.hero {
-  grid-template-columns: minmax(0, 1.13fr) minmax(0, 0.87fr);
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-}
-.hero-drawing {
+/* Small, off-center, graphic binary. This replaces the painted hero doodle only. */
+.hero-drawing.binary-orbit-wrap {
   position: relative;
-  isolation: isolate;
+  width: min(100%, 430px);
+  height: 290px;
   align-self: center;
-  width: 100%;
-  max-width: 680px;
-  margin-left: auto;
-  aspect-ratio: 470 / 280;
+  justify-self: end;
+  margin: 0 1.4vw -20px 0;
+  overflow: visible;
 }
-.hero-drawing > img {
-  position: relative;
-  z-index: 0;
+.hero-drawing.binary-orbit-wrap canvas {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: fill;
-}
-.hero-drawing > .bh-disk-canvas {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  display: block;
-  mix-blend-mode: multiply;
   background: transparent;
 }
-/* Give the enlarged drawing room, instead of squeezing it behind enormous type. */
-.hero-copy h1 {
-  font-size: clamp(3.3rem, 6.1vw, 6.7rem);
+/* Retain the handmade underline without a second competing animation. */
+.art-underline path {
+  animation: none !important;
+  stroke-dashoffset: 0 !important;
 }
-@media (max-width: 1080px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-drawing { width: min(100%, 680px); margin: 2rem auto 0; }
-}
-@media (max-width: 620px) {
-  .hero-drawing { width: 100%; max-width: 470px; margin: 2.5rem auto 0; }
-  .hero-copy h1 { font-size: clamp(2.65rem, 11.5vw, 3.6rem); }
-}
-
-
-/* ==============================
-   Homepage artwork scale / offset adjustment
-   V5 motion and headline typography are unchanged.
-   ============================== */
-@media (min-width: 1081px) {
-  .hero-drawing {
-    width: min(100%, 520px);
-    max-width: 520px;
-    margin-right: -12px;
-    transform: translateY(22px);
+@media (max-width:850px) {
+  .hero-drawing.binary-orbit-wrap {
+    width: min(78vw, 430px);
+    height: 270px;
+    margin: 0 0 0 auto;
   }
 }
-@media (min-width: 621px) and (max-width: 1080px) {
-  .hero-drawing {
-    width: min(74%, 500px);
-    max-width: 500px;
-    margin: 1.5rem 7% 0 auto;
-    transform: translateY(10px);
+@media (max-width:620px) {
+  .hero-drawing.binary-orbit-wrap {
+    width: min(77vw, 330px);
+    height: 240px;
+    margin: .65rem 0 0 auto;
   }
-}
-@media (max-width: 620px) {
-  .hero-drawing {
-    width: min(76%, 340px);
-    max-width: 340px;
-    margin: 2rem 0.5rem 0 auto;
-    transform: none;
-  }
-}
-
-/* v8: artwork remains a small, offset illustration at native resolution or below. */
-@media (min-width: 1081px) {
-  .hero-drawing { width: min(100%, 440px); max-width: 440px; margin-right: 4px; transform: translateY(25px); }
-}
-@media (min-width: 621px) and (max-width: 1080px) {
-  .hero-drawing { width: min(68%, 440px); max-width: 440px; margin: 1.5rem 9% 0 auto; transform: translateY(10px); }
-}
-@media (max-width: 620px) {
-  .hero-drawing { width: min(74%, 320px); max-width: 320px; margin: 2rem 0.5rem 0 auto; transform: none; }
 }
