@@ -2,6 +2,7 @@
   'use strict';
   const KEY = 'tia-site-theme';
   const body = document.body;
+  const root = document.documentElement;
   const storage = {
     get() { try { return localStorage.getItem(KEY); } catch (_) { return null; } },
     set(value) { try { localStorage.setItem(KEY, value); } catch (_) {} }
@@ -16,6 +17,8 @@
   btn.className = 'theme-toggle';
   function apply(enabled) {
     dark = enabled;
+    root.classList.toggle('theme-dark', enabled);
+    root.classList.remove('theme-preload-dark');
     body.classList.toggle('theme-dark', enabled);
     btn.textContent = enabled ? '☀' : '☾';
     btn.setAttribute('aria-label', enabled ? 'Switch to light mode' : 'Switch to dark mode');

@@ -3052,10 +3052,11 @@ body > footer {
   }
 }
 
-
-/* ===== SITE-WIDE THEME TOGGLE =====
-   The light design stays unchanged. Theme selection is saved locally. */
-body.theme-dark {
+/* ===== SITE-WIDE LIGHT / DARK THEME =====
+   Theme variables live on html, alongside the light-mode :root variables.
+   This avoids inconsistent inheritance between page elements and canvases. */
+html.theme-dark,
+html.theme-preload-dark {
   --paper: #252429;
   --paper-2: #302e34;
   --ink: #f3ede8;
@@ -3063,17 +3064,43 @@ body.theme-dark {
   --accent: #da91ab;
   --line: rgba(243, 237, 232, 0.23);
   color-scheme: dark;
+  background-color: var(--paper);
+  color: var(--ink);
 }
-
-/* Keep the site's very dark gallery styling rather than washing out art. */
-body.art-page.theme-dark { --paper: #151419; }
+html:not(.theme-dark):not(.theme-preload-dark) { color-scheme: light; background-color: var(--paper); }
+html.theme-dark body,
+html.theme-preload-dark body {
+  background-color: #252429;
+  color: #f3ede8;
+}
+html.theme-dark .site-header,
+html.theme-dark .hero,
+html.theme-dark .panel,
+html.theme-dark body > footer,
+html.theme-preload-dark .site-header,
+html.theme-preload-dark .hero,
+html.theme-preload-dark .panel,
+html.theme-preload-dark body > footer { color: var(--ink); }
+html.theme-dark .site-nav a,
+html.theme-dark .wordmark,
+html.theme-dark .footer-links a,
+html.theme-preload-dark .site-nav a,
+html.theme-preload-dark .wordmark,
+html.theme-preload-dark .footer-links a { color: var(--ink); }
+html.theme-dark .intro,
+html.theme-dark .panel p:not(.panel-number),
+html.theme-preload-dark .intro,
+html.theme-preload-dark .panel p:not(.panel-number) { color: var(--muted); }
+/* Secondary surfaces use the variable palette already referenced by the site CSS. */
+html.theme-dark .timeline-future .timeline-card { background: rgba(255,255,255,.035); }
+html.theme-dark .timeline-mode button.active { color: #211d20; }
 
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  margin-left: 0.35rem;
+  margin-left: .35rem;
   width: 2.1rem;
   height: 2.1rem;
   padding: 0;
@@ -3091,16 +3118,9 @@ body.art-page.theme-dark { --paper: #151419; }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .site-header { gap: 1.25rem; }
 .site-header .site-nav { align-items: center; }
-/* Art has its own near-black palette and always needs an ivory control. */
+/* Preserve the Art gallery's intentionally black presentation in either mode. */
 .art-page .theme-toggle { color: #f2ece2; border-color: rgba(242,236,226,.4); }
 .art-page .theme-toggle:hover { background: rgba(242,236,226,.12); }
-
-/* Correct hard-coded light surfaces when dark mode is active. */
-body.theme-dark .timeline-future .timeline-card { background: rgba(255,255,255,.035); }
-body.theme-dark .timeline-mode button.active { color: #211d20; }
-
 @media (max-width:620px) {
   .theme-toggle { margin-left: .1rem; width: 2rem; height: 2rem; }
 }
-
-html.theme-preload-dark body:not(.theme-dark) { --paper:#252429; --paper-2:#302e34; --ink:#f3ede8; --muted:#bcb1b5; --accent:#da91ab; --line:rgba(243,237,232,.23); color-scheme:dark; }
