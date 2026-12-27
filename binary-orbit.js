@@ -64,6 +64,15 @@
       ctx.globalAlpha=1;
       ctx.fillStyle='#171512';ctx.beginPath();ctx.arc(198,146,29,0,Math.PI*2);ctx.fill();
     }
+    // The black hole stays black in both themes, with a subtle ivory rim
+    // in dark mode so its silhouette remains legible against charcoal.
+    if(document.body.classList.contains('theme-dark')) {
+      ctx.save();
+      ctx.strokeStyle='rgba(243,237,232,0.78)';
+      ctx.lineWidth=1.35;
+      ctx.beginPath();ctx.arc(198,146,29,0,Math.PI*2);ctx.stroke();
+      ctx.restore();
+    }
     ctx.restore();requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

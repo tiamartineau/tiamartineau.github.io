@@ -3051,3 +3051,56 @@ body > footer {
     font-size: clamp(2.65rem, 11.5vw, 3.6rem);
   }
 }
+
+
+/* ===== SITE-WIDE THEME TOGGLE =====
+   The light design stays unchanged. Theme selection is saved locally. */
+body.theme-dark {
+  --paper: #252429;
+  --paper-2: #302e34;
+  --ink: #f3ede8;
+  --muted: #bcb1b5;
+  --accent: #da91ab;
+  --line: rgba(243, 237, 232, 0.23);
+  color-scheme: dark;
+}
+
+/* Keep the site's very dark gallery styling rather than washing out art. */
+body.art-page.theme-dark { --paper: #151419; }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-left: 0.35rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.theme-toggle:hover { border-color: var(--accent); background: var(--paper-2); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.site-header { gap: 1.25rem; }
+.site-header .site-nav { align-items: center; }
+/* Art has its own near-black palette and always needs an ivory control. */
+.art-page .theme-toggle { color: #f2ece2; border-color: rgba(242,236,226,.4); }
+.art-page .theme-toggle:hover { background: rgba(242,236,226,.12); }
+
+/* Correct hard-coded light surfaces when dark mode is active. */
+body.theme-dark .timeline-future .timeline-card { background: rgba(255,255,255,.035); }
+body.theme-dark .timeline-mode button.active { color: #211d20; }
+
+@media (max-width:620px) {
+  .theme-toggle { margin-left: .1rem; width: 2rem; height: 2rem; }
+}
+
+html.theme-preload-dark body:not(.theme-dark) { --paper:#252429; --paper-2:#302e34; --ink:#f3ede8; --muted:#bcb1b5; --accent:#da91ab; --line:rgba(243,237,232,.23); color-scheme:dark; }
