@@ -13,14 +13,19 @@
   <title>Teaching · Tia Martineau</title>
 
   <link rel="stylesheet" href="style.css">
-<script id="site-theme-boot">
-  /* Light is the default on a first visit. Apply a saved preference before painting. */
-  try {
-    document.documentElement.dataset.theme =
-      localStorage.getItem('tia-site-theme') === 'dark' ? 'dark' : 'light';
-  } catch (_) { document.documentElement.dataset.theme = 'light'; }
-</script>
+  <script id="site-theme-boot">
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('tia-site-theme') === 'dark' ? 'dark' : 'light';
+    } catch (_) { document.documentElement.dataset.theme = 'light'; }
+  </script>
   <link rel="stylesheet" href="theme-site.css?v=sitewide-1">
+  <style id="secondary-heading-size">
+    /* Same restrained hero-title scale as the homepage. */
+    .teaching-hero h1 { font-size: clamp(3.3rem, 6.1vw, 6.7rem); }
+    @media (max-width: 760px) {
+      .teaching-hero h1 { font-size: clamp(2.65rem, 11.5vw, 3.6rem); }
+    }
+  </style>
 </head>
 
 <body>
@@ -429,7 +434,7 @@
 
   </footer>
 
-<script src="theme-toggle.js?v=sitewide-1" defer></script>
+  <script src="theme-toggle.js?v=sitewide-2" defer></script>
 </body>
 
 </html>
