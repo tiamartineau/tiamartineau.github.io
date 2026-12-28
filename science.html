@@ -13,6 +13,14 @@
   <title>Science · Tia Martineau</title>
 
   <link rel="stylesheet" href="style.css?v=2">
+<script id="site-theme-boot">
+  /* Light is the default on a first visit. Apply a saved preference before painting. */
+  try {
+    document.documentElement.dataset.theme =
+      localStorage.getItem('tia-site-theme') === 'dark' ? 'dark' : 'light';
+  } catch (_) { document.documentElement.dataset.theme = 'light'; }
+</script>
+  <link rel="stylesheet" href="theme-site.css?v=sitewide-1">
 </head>
 
 <body>
@@ -774,5 +782,6 @@
   })();
 </script>
   
+<script src="theme-toggle.js?v=sitewide-1" defer></script>
 </body>
 </html>

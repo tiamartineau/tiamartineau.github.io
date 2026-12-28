@@ -1,0 +1,66 @@
+/* Site-wide optional dark theme, light is always the default.
+   Loaded AFTER style.css and any page-specific stylesheets. */
+html { color-scheme: light; }
+html[data-theme="dark"] {
+  --paper: #242429;
+  --paper-2: #302e33;
+  --ink: #f4ede7;
+  --muted: #c3b8b9;
+  --accent: #d78ba4;
+  --line: rgba(244, 237, 231, .22);
+  color-scheme: dark;
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body { background-color: var(--paper); color: var(--ink); }
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .science-hero,
+html[data-theme="dark"] .teaching-hero,
+html[data-theme="dark"] .science-feature,
+html[data-theme="dark"] .science-paper,
+html[data-theme="dark"] .teaching-environment,
+html[data-theme="dark"] .teaching-evidence,
+html[data-theme="dark"] .teaching-background,
+html[data-theme="dark"] .quote-section {
+  border-color: var(--line);
+}
+html[data-theme="dark"] .timeline-future .timeline-card {
+  background: rgba(255,255,255,.035);
+}
+html[data-theme="dark"] .timeline-mode button.active {color:#241f23;}
+/* The sketchbook is intentionally always dark and preserves its own palette.
+   Its internal page colors and artwork should never be inverted. */
+body.art-page.notebook-site {
+  /* The sketchbook paper stays ivory even when the outer theme is charcoal. */
+  --paper: #efe7db;
+  --paper-2: #e8ddd0;
+  --accent: #c9b288;
+  background-color: #050505;
+}
+/* Toggle sits alongside nav links and is available on EVERY page. */
+.site-header .site-nav { align-items: center; }
+.site-theme-toggle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin: 0 0 0 .2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+}
+.site-theme-toggle svg { width: 1.05rem; height: 1.05rem; display:block; }
+.site-theme-toggle:hover { background: var(--paper-2); border-color:var(--accent); }
+.site-theme-toggle:focus-visible {outline: 2px solid var(--accent); outline-offset: 3px;}
+/* Art's nav has light text regardless of user-selected theme. */
+body.art-page .site-theme-toggle { color: #f2ece2; border-color: rgba(242,236,226,.38); }
+body.art-page .site-theme-toggle:hover { background: rgba(242,236,226,.12); }
+@media (max-width: 620px) { .site-theme-toggle { width: 1.9rem; height: 1.9rem; margin-left: 0; } }

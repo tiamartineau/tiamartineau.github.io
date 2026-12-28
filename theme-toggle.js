@@ -1,34 +1,31 @@
+/* Shared across all pages. No framework, no external libraries. */
 (() => {
   'use strict';
   const KEY = 'tia-site-theme';
-  const body = document.body;
   const root = document.documentElement;
-  const storage = {
-    get() { try { return localStorage.getItem(KEY); } catch (_) { return null; } },
-    set(value) { try { localStorage.setItem(KEY, value); } catch (_) {} }
-  };
-  let dark = body.classList.contains('theme-dark');
-  const saved = storage.get();
-  if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
-  else dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
   const nav = document.querySelector('.site-header .site-nav');
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'theme-toggle';
-  function apply(enabled) {
-    dark = enabled;
-    root.classList.toggle('theme-dark', enabled);
-    root.classList.remove('theme-preload-dark');
-    body.classList.toggle('theme-dark', enabled);
-    btn.textContent = enabled ? '☀' : '☾';
-    btn.setAttribute('aria-label', enabled ? 'Switch to light mode' : 'Switch to dark mode');
-    btn.setAttribute('title', enabled ? 'Light mode' : 'Dark mode');
-    btn.setAttribute('aria-pressed', String(enabled));
+  if (!nav) return;
+  const getDark = () => root.dataset.theme === 'dark';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'site-theme-toggle';
+  const sun = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+  const moon = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2 9 9 0 1 0 20.8 14.4Z"/></svg>';
+  function update() {
+    const dark = getDark();
+    button.innerHTML = dark ? sun : moon;
+    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    button.title = dark ? 'Light mode' : 'Dark mode';
+    button.setAttribute('aria-pressed', String(dark));
+    root.style.colorScheme = dark ? 'dark' : 'light';
   }
-  btn.addEventListener('click', () => {
-    apply(!dark);
-    storage.set(dark ? 'dark' : 'light');
+  button.addEventListener('click', () => {
+    const next = getDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem(KEY, next); } catch (_) { /* private browsing */ }
+    update();
+    window.dispatchEvent(new CustomEvent('tia-theme-change', {detail:{theme:next}}));
   });
-  if (nav) nav.appendChild(btn);
-  apply(dark);
+  nav.appendChild(button);
+  update();
 })();

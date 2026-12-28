@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="art-notebook.css?v=7">
   <script src="art-notebook.js?v=7" defer></script>
+<script id="site-theme-boot">
+  /* Light is the default on a first visit. Apply a saved preference before painting. */
+  try {
+    document.documentElement.dataset.theme =
+      localStorage.getItem('tia-site-theme') === 'dark' ? 'dark' : 'light';
+  } catch (_) { document.documentElement.dataset.theme = 'light'; }
+</script>
+  <link rel="stylesheet" href="theme-site.css?v=sitewide-1">
 </head>
 <body class="art-page notebook-site">
   <header class="site-header art-header">
@@ -73,5 +81,6 @@
   </dialog>
 
   <noscript><p class="noscript-notice">Enable JavaScript to explore the sketchbook.</p></noscript>
+<script src="theme-toggle.js?v=sitewide-1" defer></script>
 </body>
 </html>
